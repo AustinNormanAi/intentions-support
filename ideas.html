@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10112f">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://intentions-ideas.pitswarm-relay.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Idea board • Intentions</title>
+<meta name="description" content="What should we build next? Suggest a change, vote for ideas and follow weekly picks in Intentions.">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="ideas.css">
+<script src="ideas.js" defer></script>
+</head>
+<body>
+<header class="nav wrap">
+<a class="brand" href="./"><img src="assets/icon.png" height="42" width="42" alt="">Intentions</a>
+<a href="https://apps.apple.com/us/app/intentions-daily-micro-habits/id6835479784" class="subtle">Get the app ↗</a>
+</header>
+<main class="wrap layout">
+<section class="intro">
+<h1>What should we build next?</h1>
+<p>Vote for changes you’d use or suggest your own. Every Monday we choose a top idea we can build that week.</p>
+<a class="primary" href="#submit" id="jump">Suggest an idea</a>
+<div id="week" hidden><h2>This week’s pick</h2><p></p></div>
+</section>
+<section class="list" aria-labelledby="boardTitle">
+<div class="heading"><h2 id="boardTitle">Idea board</h2><button id="reload" class="quiet">Refresh</button></div>
+<div class="tabs" role="group" aria-label="Show ideas">
+<button data-filter="top" aria-pressed="true">Top ideas</button>
+<button data-filter="progress" aria-pressed="false">In progress</button>
+<button data-filter="done" aria-pressed="false">Decisions</button>
+</div>
+<p id="notice" role="status" aria-live="polite">Loading ideas…</p>
+<noscript>Turn on JavaScript to see ideas and vote. For help, visit <a href="support.html">Support</a>.</noscript>
+<div id="rows"></div>
+<p class="note" id="how">One vote per idea in this browser. Tap a vote again to take it back.</p>
+</section>
+<section class="write" id="submit">
+<form id="pitch">
+<label for="idea">What would make Intentions better?</label>
+<p id="guide">Describe one change in 8–200 characters. Leave out names, contact details and personal or health information.</p>
+<textarea id="idea" name="idea" rows="4" required minlength="8" maxlength="200" placeholder="It would help me if…" aria-describedby="guide safety"></textarea>
+<div class="actions"><button type="submit" class="primary">Send for review</button><span id="count">0 / 200</span></div>
+<p class="note" id="safety">We review suggestions privately. We may post a summary without your name so everyone can vote.</p>
+<p id="receipt" role="status"></p>
+</form>
+<section id="pending" hidden><h2>Waiting for review</h2><div></div></section>
+</section>
+<aside>
+<h2>How it works</h2>
+<details><summary>How do you pick an idea?</summary><p>We look at the most popular requests each Monday. If a favorite needs more time, we can work on it alongside a smaller change. Follow the pick here and look for shipped changes in the app’s release notes. Apple’s review can affect when an update arrives.</p></details>
+<details><summary>Who can suggest a change?</summary><p>Anyone 13 or older can share up to three suggestions per day. A browser key remembers your votes and pending ideas. Your habits stay separate. You can browse without saving a key.</p></details>
+<details><summary>What happens to my suggestion?</summary><p>We check for duplicates, personal details and spam. A suggestion may become a short public proposal, join a similar request or stay off the board. Pending text expires after 30 days. Team suggestions are labeled.</p></details>
+<details id="manage"><summary>Privacy and board data</summary><p>Use this browser to remove your votes and pending suggestions before clearing site data. Public summaries stay visible. Deleting the app leaves board data untouched. <a href="privacy.html#board">Read our privacy policy</a>.</p>
+<button type="button" id="forget" class="quiet">Delete my board data</button><p id="deleteStatus" role="status"></p></details>
+<details><summary>How can I report a concern?</summary><p><a href="mailto:austinnormanads@gmail.com?subject=Intentions%20idea%20board">Contact Austin</a> with a description or the wording of the idea. Please omit personal habit details.</p></details>
+</aside>
+</main>
+<footer class="wrap"><a href="./">Intentions</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></footer>
+<dialog id="confirm"><h2>Delete your board data?</h2><p>Your votes and pending suggestions from this browser will be removed. This can’t be undone. Your habits and any public summaries will stay.</p><div class="actions"><button class="quiet" id="cancel" autofocus>Cancel</button><button class="primary" id="erase">Delete data</button></div></dialog>
+</body></html>
